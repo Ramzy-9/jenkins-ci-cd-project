@@ -1,0 +1,75 @@
+pipeline {
+  agent any
+
+  stages {
+    stage('Validate') {
+      steps {
+        script {
+          if (!fileExists('index.html')) {
+            error('Required file index.html was not found.')
+          }
+
+          def html = readFile('index.html').toLowerCase()
+          def requiredMarkers = ['<!doctype html>', '<html', '<head', '<body', '</html>']
+          def missingMarkers = requiredMarkers.findAll { marker -> !html.contains(marker) }
+
+          if (missingMarkers) {
+            error("index.html is missing required markup: ${missingMarkers.join(', ')}")
+          }
+        }
+      }
+    }
+
+    stage('Publish') {
+      steps {
+        archiveArtifacts artifacts: 'index.html', fingerprint: true
+      }
+    }
+  }
+
+  post {
+    success {
+      echo 'Static site validated and published as a Jenkins build artifact.'
+    }
+    failure {
+      echo 'Pipeline failed. Review the stage output for details.'
+    }
+  }
+}pipeline {
+  agent any
+
+  stages {
+    stage('Validate') {
+      steps {
+        script {
+          if (!fileExists('index.html')) {
+            error('Required file index.html was not found.')
+          }
+
+          def html = readFile('index.html').toLowerCase()
+          def requiredMarkers = ['<!doctype html>', '<html', '<head', '<body', '</html>']
+          def missingMarkers = requiredMarkers.findAll { marker -> !html.contains(marker) }
+
+          if (missingMarkers) {
+            error("index.html is missing required markup: ${missingMarkers.join(', ')}")
+          }
+        }
+      }
+    }
+
+    stage('Publish') {
+      steps {
+        archiveArtifacts artifacts: 'index.html', fingerprint: true
+      }
+    }
+  }
+
+  post {
+    success {
+      echo 'Static site validated and published as a Jenkins build artifact.'
+    }
+    failure {
+      echo 'Pipeline failed. Review the stage output for details.'
+    }
+  }
+}
