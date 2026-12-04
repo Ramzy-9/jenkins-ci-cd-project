@@ -19,7 +19,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t devops-web-app .'
+                sh 'docker buildx -t devops-web-app .'
             }
         }
 
