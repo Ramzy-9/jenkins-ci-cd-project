@@ -26,13 +26,13 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh '''
-                docker stop web-dev-app || true
-                docker rm web-dev-app || true
+                docker stop devops-web-app || true
+                docker rm devops-web-app || true
 
                 docker run -d \
-                    --name web-dev-app \
+                    --name devops-web-app \
                     -p 8081:80 \
-                    web-dev-app
+                   devops-web-app
                 '''
             }
         }
